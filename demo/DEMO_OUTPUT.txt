@@ -1,0 +1,136 @@
+
+[1] Starting Anvil on http://127.0.0.1:18545 (chain 31337)
+
+[2] Deploying MockUSDC + SICEscrow via upstream script/DeployLocal.s.sol
+
+[2] Deployed
+    {
+      "usdc": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "escrow": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "posterMintedUsdc": 10000.0
+    }
+
+[3] Poster quotes 25 USDC (read-only)
+    {
+      "amount": "25000000",
+      "amountUsdc": "25.000000",
+      "symbol": "USDC",
+      "feeBps": 50,
+      "fee": "125000",
+      "feeUsdc": "0.125000",
+      "workerNet": "24875000",
+      "workerNetUsdc": "24.875000",
+      "withinSpendLimit": true,
+      "withinTaskCap": true
+    }
+
+[4] Poster posts task (USDC locked in escrow)
+    {
+      "dryRun": false,
+      "wouldCall": "postTask",
+      "call": "postTask",
+      "spec": "Write report v1",
+      "worker": null,
+      "amount": "25000000",
+      "amountUsdc": "25.000000",
+      "deadlineUnixSeconds": "1798402080",
+      "fee": "125000",
+      "feeUsdc": "0.125000",
+      "workerNet": "24875000",
+      "workerNetUsdc": "24.875000",
+      "needsApproval": true,
+      "signerBalance": "10000000000",
+      "taskId": "1",
+      "tx": "0x581fdb27156eb44afb087f041602449efccb1ade597f17698fca5f6507d06063"
+    }
+
+[5] Worker claims the task
+    {
+      "dryRun": false,
+      "taskId": "1",
+      "tx": "0x2750d17793db0122c6b20ef4d78f8e08c2669076fecf8175cc0295b4e3110666",
+      "status": "Assigned",
+      "amount": "25000000"
+    }
+
+[6] Worker submits the result
+    {
+      "dryRun": false,
+      "taskId": "1",
+      "result": "report v1: escrow loop verified end to end",
+      "tx": "0xebafc21b18d87e162f6680b4e3d6d88785875a5a5cbdeeaf878d4fb481495b47",
+      "status": "Submitted",
+      "amount": "25000000"
+    }
+
+[6] Task on-chain after submit
+    {
+      "id": "1",
+      "poster": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "worker": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "amount": "25000000",
+      "deadline": "1798402080",
+      "postedAt": "1798398480",
+      "submittedAt": "1798398480",
+      "feeBpsSnapshot": 50,
+      "status": 3,
+      "statusName": "Submitted",
+      "specHash": "0xc82b04133ae53f4e0541c311f65689454e5330fec7ca2b1afeda4f93713fd171",
+      "resultHash": "0x14ba8ff4e4612c2c929af4fb3873d9d2be1197ef58b9a45b93f1b2c418599d1e",
+      "disputeReasonHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "amountUsdc": "25.000000"
+    }
+
+[7] Poster verification (hash from agent memory)
+    {
+      "expectedHash": "0dec039a0e6f7e38cd7767e2ed4ef284509090550ff86add7da0a887d72ab66f",
+      "plan": {
+        "action": "accept",
+        "reason": "submitted hash matches the expected deliverable"
+      },
+      "negativeControlTamperedDeliverable": {
+        "action": "dispute",
+        "reason": "submitted hash does not match the expected deliverable"
+      }
+    }
+
+[8] Poster accepts -> paid on acceptance
+    {
+      "dryRun": false,
+      "taskId": "1",
+      "tx": "0x0d9683e9f5211fa898bcb9a7655152676ca9893e11cd94aef19804eda186d11e",
+      "status": "Accepted",
+      "amount": "0"
+    }
+
+[8] Task on-chain after accept
+    {
+      "id": "1",
+      "poster": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "worker": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+      "amount": "0",
+      "deadline": "1798402080",
+      "postedAt": "1798398480",
+      "submittedAt": "1798398480",
+      "feeBpsSnapshot": 50,
+      "status": 5,
+      "statusName": "Accepted",
+      "specHash": "0xc82b04133ae53f4e0541c311f65689454e5330fec7ca2b1afeda4f93713fd171",
+      "resultHash": "0x14ba8ff4e4612c2c929af4fb3873d9d2be1197ef58b9a45b93f1b2c418599d1e",
+      "disputeReasonHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "amountUsdc": "0.000000"
+    }
+
+[9] Balance deltas (USDC)
+    {
+      "posterUsdc": -25.0,
+      "workerUsdc": 24.875,
+      "treasuryUsdc": 0.125
+    }
+
+[10] Audit log hash chain verifies; ALL ASSERTIONS PASSED
+    {
+      "flow": "post -> claim -> submit -> verify -> accept -> paid",
+      "workerPaidUsdc": 24.875,
+      "feeUsdc": 0.125
+    }
