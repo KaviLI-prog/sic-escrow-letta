@@ -36,10 +36,25 @@ worker = worker_tools(client)        # quote/list/read + claim/submit
   the call reaches the server, on top of the server's own cap.
 - Base mainnet refused unless `SIC_MAINNET=true` is set explicitly.
 - Private keys are never read, logged, or returned by this package;
-  placeholder keys only in docs. Local Anvil demo (repo mock USDC + deploy
-  flow, two agents post → claim/assign → submit → accept → paid) ships with
-  the full delivery; the offline test suite above covers the client, the
-  safety gates, and the role split today.
+  placeholder keys only in docs.
+
+## Local Anvil demo (one command)
+
+```bash
+python3 demo/run_anvil_demo.py   # needs Foundry (anvil+forge) and Node 20+
+```
+
+Boots a local Anvil (chain 31337), deploys MockUSDC + SICEscrow with the
+upstream repo's own `script/DeployLocal.s.sol` (cloned into
+`demo/.upstream/` on first run), then runs two agents through this
+package's role-scoped tools against the published `sic-escrow-mcp`:
+poster posts a 25 USDC task → worker claims → worker submits → poster
+verifies the deliverable hash kept in its own memory → poster accepts →
+worker is paid. Every step is printed, and the script asserts exact
+balance deltas (worker +24.875 USDC, treasury +0.125 fee) plus the
+negative control (tampered deliverable plans `dispute`, never `accept`).
+Captured run: [`demo/DEMO_OUTPUT.txt`](demo/DEMO_OUTPUT.txt). All keys are
+the public Anvil development accounts; nothing here touches mainnet.
 
 ## Poster-side verification (added 2026-12-25)
 
